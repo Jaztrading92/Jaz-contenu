@@ -12,7 +12,7 @@
   var R = 655.957, fE = C.eur / C.base;
   var VAR = {prd_sg1f8nxi:'E458QY',prd_v619e4cv:'C81SOE',prd_hxbalcy3:'PRZSJ4',prd_4hp4lfl8:'G5AKFS',prd_pxxjs2k1:'RQOSE5',prd_qcscx9ef:'S7QEZZ',prd_ngdxakic:'4UV20G'};
   function num(s){ s = s.replace(/[\s  ]/g,''); if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g,'').replace(',','.'); else s = s.replace(/,/g,''); return parseFloat(s); }
-  function conv(e){ if (Math.abs(e - C.base) < 0.02) return C.eur; var v = e * fE; return v >= 100 ? Math.round(v) : Math.max(Math.round(v) - 0.01, 0.99); }
+  function conv(e){ if (Math.abs(e - C.base) < 0.02 || (C.price && Math.abs(e - C.price) < 0.02)) return C.eur; var v = e * fE; return v >= 100 ? Math.round(v) : Math.max(Math.round(v) - 0.01, 0.99); }
   function grp(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
   function fe(v, comma){ var i = Math.floor(v + 1e-9), d = Math.round((v - i) * 100); var s = grp(i); if (d) s += (comma ? ',' : '.') + (d < 10 ? '0' : '') + d; return s; }
   function ff(e){ return grp(Math.round(e * R)); }
