@@ -2053,6 +2053,7 @@
 })();
 
   </script>
+<script>window.JAZ_INTL={base:5.99,eur:20};</script><script src="/jaz-intl.js"></script>
 </body>
 </html>
 <script>/* Compteur JAZ v2 : visiteurs, temps passé, clics achat (anonyme) */(function(){try{if(/[?&]jaz=moi/.test(location.search))localStorage.setItem('jaz_pas_compter','1');if(localStorage.getItem('jaz_pas_compter'))return;}catch(e){}var p=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')||'accueil';if(p==='index')p='accueil';var B='https://abacus.jasoncameron.dev/hit/jaztradingfmic-site/',J=new Date().toISOString().slice(0,10);function h(k){try{fetch(B+k,{keepalive:true,cache:'no-store'}).catch(function(){});}catch(e){}}function une(c){try{if(localStorage.getItem(c))return false;localStorage.setItem(c,'1');}catch(e){}return true;}h(p+'-vues');h(p+'-vues-'+J);h(p+'-v2');if(une('jaz_vu_'+p+'_'+J))h(p+'-visiteurs-'+J);if(une('jaz_vu_site_'+J))h('site-visiteurs-'+J);var n=0,t=setInterval(function(){if(document.visibilityState!=='visible')return;if(++n>180){clearInterval(t);return;}h(p+'-temps10');},10000);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&(/mychariow\.market/.test(a.href)||a.classList.contains('js-checkout'))){h(p+'-clics');h(p+'-clics-'+J);h('site-clics-'+J);}},true);})();</script>
