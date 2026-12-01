@@ -26,7 +26,7 @@
     var o = t;
     t = t.replace(EUR, function(m, a){ return fe(conv(num(a)), a.indexOf(',') > -1 || C.comma) + ' €'; });
     t = t.replace(/(?:€|&euro;)\s?(\d[\d,]*(?:\.\d{1,2})?)/g, function(m, a){ return '€' + fe(conv(parseFloat(a.replace(/,/g,''))), false).replace(/ /g,','); });
-    t = t.replace(CFA, function(m, a){ var e = conv(num(a) / R);
+    t = t.replace(CFA, function(m, a){ var e = conv(parseInt(a.replace(/\D/g,''), 10) / R);
       return C.fcfaOnly ? fe(e, true) + ' € (' + ff(e) + ' FCFA)' : ff(e) + ' FCFA'; });
     t = t.replace(LBL, '≈ ');
     var s = n.nextSibling; /* « 7 <span class="currency">€</span> » */
