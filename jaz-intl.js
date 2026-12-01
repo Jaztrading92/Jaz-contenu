@@ -26,14 +26,34 @@
     var o = t;
     t = t.replace(EUR, function(m, a){ return fe(conv(num(a)), a.indexOf(',') > -1 || C.comma) + ' €'; });
     t = t.replace(/(?:€|&euro;)\s?(\d[\d,]*(?:\.\d{1,2})?)/g, function(m, a){ return '€' + fe(conv(parseFloat(a.replace(/,/g,''))), false).replace(/ /g,','); });
-    t = t.replace(CFA, function(m, a){ var e = conv(parseInt(a.replace(/\D/g,''), 10) / R);
-      return C.fcfaOnly ? fe(e, true) + ' € (' + ff(e) + ' FCFA)' : ff(e) + ' FCFA'; });
-    t = t.replace(LBL, '≈ ');
+    if (C.fcfaOnly) t = t.replace(CFA, function(m, a){ return fe(conv(parseInt(a.replace(/\D/g,''), 10) / R), true) + ' €'; });
     var s = n.nextSibling; /* « 7 <span class="currency">€</span> » */
     if (s && s.nodeType === 1 && /currency/.test(s.className) && /€/.test(s.textContent))
       t = t.replace(/(\d[\d   ]*(?:[.,]\d{1,2})?)(\s*)$/, function(m, a, w){ return fe(conv(num(a)), a.indexOf(',') > -1 || C.comma) + w; });
     if (t !== o) n.nodeValue = t;
     done.set(n, n.nodeValue);
+    if (/F\s?CFA/.test(n.nodeValue)) { var p = n.parentNode; while (p && INL.test(p.nodeName) && p.parentNode) p = p.parentNode; if (p) strip(p); }
+  }
+  /* Hors Afrique : aucun montant en FCFA. On retire « (En Afrique : X FCFA) », « (soit X FCFA) »… ou on masque la ligne FCFA. */
+  var INL = /^(STRONG|B|STRIKE|S|DEL|EM|I|SMALL|U|MARK)$/;
+  var AMT = '\\d[\\d \\u00a0\\u202f.,]*\\s?F\\s?CFA';
+  function strip(el){
+    for (var k = 0; k < 3; k++){
+      var ns = [], w = document.createTreeWalker(el, 4), n, txt = '', ms = [], m, re;
+      while ((n = w.nextNode())) { ns.push([n, txt.length]); txt += n.nodeValue; }
+      if (!new RegExp(AMT).test(txt)) return;
+      re = /\s*[(（][^()（）]*?F\s?CFA[^()（）]*?[)）]/g;
+      while ((m = re.exec(txt))) ms.push([m.index, m.index + m[0].length]);
+      if (!ms.length){
+        if (!/€/.test(txt) && txt.replace(new RegExp(AMT, 'g'), '').trim().length < 40){ el.style.setProperty('display', 'none', 'important'); return; }
+        re = new RegExp('\\s*' + AMT, 'g');
+        while ((m = re.exec(txt))) ms.push([m.index, m.index + m[0].length]);
+      }
+      for (var i = ms.length - 1; i >= 0; i--) for (var j = 0; j < ns.length; j++){
+        var x = ns[j][0], s = ns[j][1], v = x.nodeValue, a = Math.max(ms[i][0], s), b = Math.min(ms[i][1], s + v.length);
+        if (a < b) { x.nodeValue = v.slice(0, a - s) + v.slice(b - s); done.set(x, x.nodeValue); }
+      }
+    }
   }
   function fixLinks(root){
     var as = (root.querySelectorAll ? root : document).querySelectorAll('a[href*="mychariow.market/prd_"]');
